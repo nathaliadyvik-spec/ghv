@@ -16,8 +16,9 @@ const klient = String(KLIENT_ID).trim();
 
 function rad(ul, a, b) { const li = el('li'); li.append(el('span', a), el('span', b)); ul.append(li); }
 const app = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-rad($('sjekk'), 'Siden er på nett', 'Ja');
+rad($('sjekk'), 'Versjon', '2');
 rad($('sjekk'), 'Åpnet som app', app ? 'Ja' : 'Nei, i nettleseren');
+if (app) document.documentElement.classList.add('app');
 for (let i = 1; i <= 40; i++) rad($('linjer'), 'Prøvelinje ' + i, String(i));
 
 /* Innlogging: hele siden går til Google og tilbake. «stille» fornyer uten å spørre. */
